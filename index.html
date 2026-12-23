@@ -1,1 +1,397 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Pages | دفترهای تو</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#f7f5f1;
+  --ink:#292923;
+  --muted:#88877f;
+  --accent:#526b60;
+  --paper:#fffefa;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Vazirmatn',sans-serif;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+header{
+  padding:20px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #e8e4dc;
+}
+.logo{font-size:25px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--accent)}
+.small{font-size:13px;color:var(--muted)}
+main{max-width:1050px;margin:auto;padding:55px 22px}
+.hero{text-align:center;padding:35px 0 45px}
+.hero h1{font-size:clamp(30px,6vw,52px);margin:0 0 12px}
+.hero p{color:var(--muted);line-height:2}
+.panel{
+  background:var(--paper);
+  border:1px solid #e9e5dd;
+  border-radius:20px;
+  padding:28px;
+  max-width:440px;
+  margin:25px auto;
+  box-shadow:0 10px 35px #3930240a;
+}
+h2{font-size:23px;margin-top:0}
+input{
+  display:block;
+  width:100%;
+  padding:14px;
+  border:1px solid #e5e1d9;
+  border-radius:11px;
+  margin:12px 0;
+  background:#fff;
+  outline:none;
+}
+input:focus{border-color:var(--accent)}
+.btn{
+  background:var(--accent);
+  color:white;
+  border:0;
+  border-radius:11px;
+  padding:13px 22px;
+  font-weight:600;
+}
+.btn:hover{opacity:.9}
+.btn.secondary{
+  background:#eeece5;
+  color:var(--ink);
+}
+.full{width:100%;margin-top:8px}
+.switch{
+  color:var(--accent);
+  cursor:pointer;
+  font-weight:600;
+}
+.hidden{display:none!important}
+.dashboard-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:30px;
+}
+.books{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+  gap:22px;
+}
+.book{
+  background:white;
+  border:1px solid #e9e5dd;
+  border-radius:15px;
+  padding:15px;
+  text-align:center;
+}
+.cover{
+  height:205px;
+  border-radius:9px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  padding:15px;
+  box-shadow:inset 5px 0 0 #00000018;
+}
+.cover strong{font-size:20px}
+.cover small{color:#ffffffc9;margin-top:12px}
+.book p{margin-bottom:5px;font-weight:600}
+.book button{margin-top:10px}
+.colors{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}
+.color{
+  width:35px;height:35px;border-radius:50%;
+  border:3px solid white;
+  outline:1px solid #ddd;
+}
+.color.selected{outline:2px solid #333}
+.editor-preview{
+  max-width:260px;
+  margin:20px auto;
+}
+footer{
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
+  font-size:12px;
+}
+.notice{font-size:12px;color:var(--muted);line-height:1.9}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Our <span>Pages.</span></div>
+  <div class="small">A place for your thoughts</div>
+</header>
+
+<main>
+
+<section id="home">
+  <div class="hero">
+    <h1>هر صفحه، بخشی از تو.</h1>
+    <p>
+      جایی برای نوشتن، ساختن و نگهداری دنیای شخصی‌ات.<br>
+      دفتر خودت را بساز؛ با سلیقه خودت.
+    </p>
+  </div>
+
+  <div class="panel" id="auth">
+    <h2 id="authTitle">به دنیای خودت خوش آمدی.</h2>
+    <p class="small" id="authDesc">برای شروع یک حساب آزمایشی بساز.</p>
+    <form id="authForm">
+      <input id="name" placeholder="نام شما" required>
+      <input id="email" type="email" placeholder="ایمیل" required>
+      <input id="password" type="password" placeholder="رمز عبور" required minlength="4">
+      <button class="btn full" type="submit" id="authButton">ساخت حساب</button>
+    </form>
+    <p class="small" style="text-align:center">
+      حساب داری؟
+      <span class="switch" id="switchAuth">ورود</span>
+    </p>
+    <p class="notice">
+      نسخه آزمایشی: اطلاعات حساب فقط در مرورگر همین دستگاه ذخیره می‌شود.
+      برای اطلاعات واقعی از رمز عبور یا ایمیل حساس استفاده نکن.
+    </p>
+  </div>
+</section>
+
+<section id="dashboard" class="hidden">
+  <div class="dashboard-head">
+    <div>
+      <h2>سلام، <span id="userName"></span> 👋</h2>
+      <p class="small">امروز چه چیزی می‌خواهی بنویسی؟</p>
+    </div>
+    <div>
+      <button class="btn" id="newBook">+ ساخت دفتر جدید</button>
+      <button class="btn secondary" id="logout">خروج</button>
+    </div>
+  </div>
+  <h2>دفترهای من</h2>
+  <div class="books" id="books"></div>
+  <p class="small hidden" id="empty">هنوز دفتری نساخته‌ای. اولین دفترت را بساز!</p>
+</section>
+
+<section id="creator" class="hidden">
+  <div class="panel">
+    <h2>دفتر جدیدت را طراحی کن.</h2>
+    <input id="bookTitle" placeholder="عنوان دفتر">
+    <input id="bookSubtitle" placeholder="یک جمله برای جلد دفتر (اختیاری)">
+    <p>رنگ جلد را انتخاب کن:</p>
+    <div class="colors" id="colors"></div>
+    <div class="editor-preview">
+      <div class="cover" id="preview">
+        <strong id="previewTitle">دفتر من</strong>
+        <small id="previewSubtitle">داستان من از اینجا شروع می‌شود.</small>
+      </div>
+    </div>
+    <button class="btn full" id="saveBook">ذخیره دفتر</button>
+    <button class="btn secondary full" id="cancel">بازگشت</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  OUR PAGES © 2026 — Your world, your pages.
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let registering = true;
+let selectedColor = "#526b60";
+let books = JSON.parse(localStorage.getItem("ourpages_books") || "[]");
+let currentUser = localStorage.getItem("ourpages_user");
+
+const palette = [
+  "#526b60","#34445c","#846c81",
+  "#a56c55","#b29a6d","#343434",
+  "#778b9a","#a36c73"
+];
+
+function show(section){
+  ["home","dashboard","creator"].forEach(id =>
+    $(id).classList.toggle("hidden",id !== section)
+  );
+}
+
+function render(){
+  if(currentUser){
+    $("userName").textContent=currentUser;
+    show("dashboard");
+    renderBooks();
+  }else{
+    show("home");
+  }
+}
+
+function renderBooks(){
+  const area=$("books");
+  area.innerHTML="";
+  const mine=books.filter(b=>b.owner===currentUser);
+  $("empty").classList.toggle("hidden",mine.length>0);
+
+  mine.forEach(book=>{
+    const item=document.createElement("div");
+    item.className="book";
+
+    const cover=document.createElement("div");
+    cover.className="cover";
+    cover.style.background=book.color;
+
+    const title=document.createElement("strong");
+    title.textContent=book.title;
+
+    const subtitle=document.createElement("small");
+    subtitle.textContent=book.subtitle || "دفتر شخصی من";
+
+    cover.append(title,subtitle);
+
+    const name=document.createElement("p");
+    name.textContent=book.title;
+
+    const remove=document.createElement("button");
+    remove.className="btn secondary";
+    remove.textContent="حذف دفتر";
+    remove.onclick=()=>{
+      if(confirm("این دفتر حذف شود؟")){
+        books=books.filter(b=>b.id!==book.id);
+        saveBooks();
+        renderBooks();
+      }
+    };
+
+    item.append(cover,name,remove);
+    area.append(item);
+  });
+}
+
+function saveBooks(){
+  localStorage.setItem("ourpages_books",JSON.stringify(books));
+}
+
+$("switchAuth").onclick=()=>{
+  registering=!registering;
+  $("authTitle").textContent=registering
+    ?"به دنیای خودت خوش آمدی."
+    :"خوش برگشتی!";
+  $("authDesc").textContent=registering
+    ?"برای شروع یک حساب آزمایشی بساز."
+    :"وارد حساب آزمایشی خودت شو.";
+  $("name").classList.toggle("hidden",!registering);
+  $("name").required=registering;
+  $("authButton").textContent=registering?"ساخت حساب":"ورود";
+  $("switchAuth").textContent=registering?"ورود":"ساخت حساب";
+};
+
+$("authForm").onsubmit=e=>{
+  e.preventDefault();
+  const email=$("email").value.trim().toLowerCase();
+  const password=$("password").value;
+  const name=$("name").value.trim();
+
+  let users=JSON.parse(localStorage.getItem("ourpages_users")||"[]");
+
+  if(registering){
+    if(users.some(u=>u.email===email)){
+      alert("این ایمیل قبلاً ثبت شده است.");
+      return;
+    }
+    users.push({email,password,name});
+    localStorage.setItem("ourpages_users",JSON.stringify(users));
+    currentUser=name;
+  }else{
+    const user=users.find(u=>u.email===email && u.password===password);
+    if(!user){
+      alert("اطلاعات ورود صحیح نیست.");
+      return;
+    }
+    currentUser=user.name;
+  }
+
+  localStorage.setItem("ourpages_user",currentUser);
+  render();
+};
+
+$("logout").onclick=()=>{
+  localStorage.removeItem("ourpages_user");
+  currentUser=null;
+  render();
+};
+
+$("newBook").onclick=()=>{
+  $("bookTitle").value="";
+  $("bookSubtitle").value="";
+  selectedColor=palette[0];
+  renderColors();
+  updatePreview();
+  show("creator");
+};
+
+function renderColors(){
+  $("colors").innerHTML="";
+  palette.forEach(color=>{
+    const button=document.createElement("button");
+    button.className="color"+(color===selectedColor?" selected":"");
+    button.style.background=color;
+    button.setAttribute("aria-label","انتخاب رنگ "+color);
+    button.onclick=()=>{
+      selectedColor=color;
+      renderColors();
+      updatePreview();
+    };
+    $("colors").append(button);
+  });
+}
+
+function updatePreview(){
+  $("preview").style.background=selectedColor;
+  $("previewTitle").textContent=$("bookTitle").value || "دفتر من";
+  $("previewSubtitle").textContent=$("bookSubtitle").value || "داستان من از اینجا شروع می‌شود.";
+}
+
+$("bookTitle").oninput=updatePreview;
+$("bookSubtitle").oninput=updatePreview;
+
+$("saveBook").onclick=()=>{
+  const title=$("bookTitle").value.trim();
+  if(!title){
+    alert("اول برای دفترت یک عنوان انتخاب کن.");
+    return;
+  }
+  books.push({
+    id:Date.now(),
+    owner:currentUser,
+    title,
+    subtitle:$("bookSubtitle").value.trim(),
+    color:selectedColor
+  });
+  saveBooks();
+  renderBooks();
+  show("dashboard");
+};
+
+$("cancel").onclick=()=>show("dashboard");
+
+render();
+</script>
+</body>
+</html>
+
