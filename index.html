@@ -5,7 +5,93 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Our Pages | دفترهای تو</title>
-<style>
+
+#reader {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px 10px;
+}
+.reader-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:20px;
+}
+.book-stage {
+  display:flex;
+  justify-content:center;
+  perspective:1600px;
+  padding:15px 0;
+}
+.open-book {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  width:100%;
+  max-width:850px;
+  min-height:420px;
+  background:#d8c8a9;
+  padding:12px;
+  border-radius:12px;
+  box-shadow:0 18px 35px #30271930;
+}
+.paper {
+  background:#fffdf5;
+  padding:22px 18px;
+  min-width:0;
+  position:relative;
+  box-shadow:inset 0 0 12px #9b87651a;
+}
+.paper:first-child {
+  border-radius:5px 0 0 5px;
+  border-left:1px solid #e5dfd1;
+}
+.paper:last-child {
+  border-radius:0 5px 5px 0;
+}
+.paper textarea {
+  width:100%;
+  height:290px;
+  border:0;
+  resize:none;
+  background:transparent;
+  line-height:2;
+  outline:none;
+  font-size:15px;
+  color:#39352e;
+}
+.page-number {
+  position:absolute;
+  bottom:10px;
+  color:#aaa08d;
+  font-size:12px;
+}
+.paper:first-child .page-number {left:20px}
+.paper:last-child .page-number {right:20px}
+.page-controls {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+.page-controls button {min-width:90px}
+#saveStatus {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  margin-top:12px;
+}
+.cover {cursor:pointer}
+.cover:active {transform:scale(.98)}
+@media(max-width:500px) {
+  .open-book {min-height:350px;padding:7px}
+  .paper {padding:15px 9px}
+  .paper textarea {height:270px;font-size:13px}
+}
+
+  <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
 
 :root {
@@ -141,6 +227,39 @@ footer{
   <div class="small">A place for your thoughts</div>
 </header>
 
+  
+<section id="reader" class="hidden">
+  <div class="reader-top">
+    <button class="btn secondary" id="closeReader">← بازگشت</button>
+    <strong id="readerTitle">دفتر من</strong>
+  </div>
+
+  <div class="book-stage">
+    <div class="open-book" id="openBook">
+      <div class="paper">
+        <textarea id="leftPage" placeholder="اینجا بنویس..."></textarea>
+        <span class="page-number" id="leftNumber">1</span>
+      </div>
+      <div class="paper">
+        <textarea id="rightPage" placeholder="اینجا بنویس..."></textarea>
+        <span class="page-number" id="rightNumber">2</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-controls">
+    <button class="btn secondary" id="previousPage">قبلی</button>
+    <span id="pageCount">صفحه ۱ و ۲</span>
+    <button class="btn" id="nextPage">بعدی</button>
+  </div>
+
+  <div class="page-controls">
+    <button class="btn secondary" id="addPage">+ دو صفحه جدید</button>
+  </div>
+
+  <div id="saveStatus">ذخیره خودکار فعال است.</div>
+</section>
+
 <main>
 
 <section id="home">
@@ -232,6 +351,92 @@ function show(section){
   );
 }
 
+let activeBookId=null;
+let pageIndex=0;
+
+function openReader(id){
+  activeBookId=id;
+  const book=books.find(b=>b.id===id);
+  if(!book)return;
+
+  if(!Array.isArray(book.pages))book.pages=["",""];
+  if(book.pages.length<2)book.pages=["",""];
+
+  pageIndex=0;
+  $("readerTitle").textContent=book.title;
+  show("reader");
+  showPages();
+}
+
+function showPages(){
+  const book=books.find(b=>b.id===activeBookId);
+  if(!book)return;
+
+  $("leftPage").value=book.pages[pageIndex]||"";
+  $("rightPage").value=book.pages[pageIndex+1]||"";
+
+  $("leftNumber").textContent=pageIndex+1;
+  $("rightNumber").textContent=pageIndex+2;
+
+  $("pageCount").textContent=
+    `صفحه ${pageIndex+1} و ${pageIndex+2}`;
+
+  $("previousPage").disabled=pageIndex===0;
+}
+
+function saveCurrentPages(){
+  const book=books.find(b=>b.id===activeBookId);
+  if(!book)return;
+
+  book.pages[pageIndex]=$("leftPage").value;
+  book.pages[pageIndex+1]=$("rightPage").value;
+
+  saveBooks();
+  $("saveStatus").textContent="نوشته‌ها ذخیره شدند ✓";
+}
+
+$("leftPage").addEventListener("input",saveCurrentPages);
+$("rightPage").addEventListener("input",saveCurrentPages);
+
+$("nextPage").onclick=()=>{
+  saveCurrentPages();
+  const book=books.find(b=>b.id===activeBookId);
+  if(!book)return;
+
+  pageIndex+=2;
+
+  if(pageIndex>=book.pages.length){
+    book.pages.push("","");
+  }
+
+  showPages();
+};
+
+$("previousPage").onclick=()=>{
+  if(pageIndex===0)return;
+  saveCurrentPages();
+  pageIndex-=2;
+  showPages();
+};
+
+$("addPage").onclick=()=>{
+  saveCurrentPages();
+  const book=books.find(b=>b.id===activeBookId);
+  if(!book)return;
+
+  book.pages.push("","");
+  pageIndex=book.pages.length-2;
+  saveBooks();
+  showPages();
+};
+
+$("closeReader").onclick=()=>{
+  saveCurrentPages();
+  activeBookId=null;
+  renderBooks();
+  show("dashboard");
+};
+
 function render(){
   if(currentUser){
     $("userName").textContent=currentUser;
@@ -246,9 +451,12 @@ function renderBooks(){
   const area=$("books");
   area.innerHTML="";
   const mine=books.filter(b=>b.owner===currentUser);
+
   $("empty").classList.toggle("hidden",mine.length>0);
 
   mine.forEach(book=>{
+    if(!Array.isArray(book.pages)) book.pages=["",""];
+
     const item=document.createElement("div");
     item.className="book";
 
@@ -263,9 +471,15 @@ function renderBooks(){
     subtitle.textContent=book.subtitle || "دفتر شخصی من";
 
     cover.append(title,subtitle);
+    cover.onclick=()=>openReader(book.id);
 
     const name=document.createElement("p");
     name.textContent=book.title;
+
+    const open=document.createElement("button");
+    open.className="btn full";
+    open.textContent="باز کردن دفتر";
+    open.onclick=()=>openReader(book.id);
 
     const remove=document.createElement("button");
     remove.className="btn secondary";
@@ -278,10 +492,13 @@ function renderBooks(){
       }
     };
 
-    item.append(cover,name,remove);
+    item.append(cover,name,open,remove);
     area.append(item);
   });
+
+  saveBooks();
 }
+
 
 function saveBooks(){
   localStorage.setItem("ourpages_books",JSON.stringify(books));
